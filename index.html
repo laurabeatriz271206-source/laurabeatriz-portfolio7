@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laura Beatriz Borges dos Santos — Técnico de Farmácia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-bg: #e7e1dc;
+      --sheet-border: #1e191c;
+      --ink: #1e191c;
+      --ink-soft: #3f363b;
+      --ink-muted: #5c5157;
+
+      --band-pink: #f4a4c6;
+      --band-pink-deep: #e678aa;
+      --band-pink-light: #fde8f1;
+
+      --band-sage: #7a8b68;
+      --band-sage-dark: #4f5d40;
+      --band-sage-light: #e5ecd9;
+
+      --band-cream: #fffaf3;
+      --band-cream-alt: #f7efe4;
+
+      --band-sky: #b9dcff;
+      --band-lilac: #d8c7ff;
+      --band-butter: #ffe79e;
+
+      --card-bg: #fffdf9;
+      --chip-bg: rgba(255, 253, 249, 0.9);
+      --shadow: 4px 4px 0px #1e191c;
+      --shadow-sm: 2px 2px 0px #1e191c;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --transition: 0.24s ease;
+    }
+
+    [data-theme="dark"] {
+      --outer-bg: #141216;
+      --sheet-border: #3a3242;
+      --ink: #f7eff5;
+      --ink-soft: #dfd2de;
+      --ink-muted: #b5a5b4;
+
+      --band-pink: #5b2943;
+      --band-pink-deep: #7a3558;
+      --band-pink-light: #351a29;
+
+      --band-sage: #38462c;
+      --band-sage-dark: #252f1d;
+      --band-sage-light: #222b1b;
+
+      --band-cream: #1d1922;
+      --band-cream-alt: #25202b;
+
+      --band-sky: #253b54;
+      --band-lilac: #372a52;
+      --band-butter: #4c4121;
+
+      --card-bg: #241f2a;
+      --chip-bg: rgba(36, 31, 42, 0.92);
+      --shadow: 4px 4px 0px #0c0a0e;
+      --shadow-sm: 2px 2px 0px #0c0a0e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--outer-bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 164, 198, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(185, 220, 255, 0.24), transparent 38%),
+        radial-gradient(circle at 72% 88%, rgba(216, 199, 255, 0.24), transparent 40%);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background-color var(--transition), color var(--transition);
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    @keyframes floatStar {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) rotate(11deg) scale(1.06);
+      }
+    }
+
+    @keyframes floatStarAlt {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translateY(5px) rotate(-12deg) scale(0.95);
+      }
+    }
+
+    .starburst {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      opacity: 0.92;
+      animation: floatStar 5.5s ease-in-out infinite;
+    }
+
+    .starburst.alt {
+      animation: floatStarAlt 6.4s ease-in-out infinite;
+    }
+
+    .starburst svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(2px 2px 0px rgba(30, 25, 28, 0.22));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .starburst,
+      .starburst.alt {
+        animation: none;
+      }
+    }
+
+    .editorial-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      border: 2px solid var(--sheet-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+      background-color: var(--band-cream);
+      transition: background-color var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background-color: var(--band-pink);
+      border-bottom: 2px solid var(--sheet-border);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .topbar-brand {
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--chip-bg);
+      transform: translateY(-1px);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--card-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--sheet-border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .theme-toggle:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .burger-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--sheet-border);
+      background-color: var(--card-bg);
+      box-shadow: var(--shadow-sm);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 18px;
+      background-color: var(--band-pink-light);
+      border-bottom: 2px solid var(--sheet-border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--sheet-border);
+    }
+
+    .band {
+      position: relative;
+      padding: 38px 32px;
+      border-bottom: 2px solid var(--sheet-border);
+      transition: background-color var(--transition), border-color var(--transition);
+      overflow: hidden;
+    }
+
+    .band:last-child {
+      border-bottom: none;
+    }
+
+    .band-pink {
+      background-color: var(--band-pink);
+    }
+
+    .band-sage {
+      background-color: var(--band-sage);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .band-sage {
+      color: var(--ink);
+    }
+
+    .band-cream {
+      background-color: var(--band-cream);
+    }
+
+    .band-cream-alt {
+      background-color: var(--band-cream-alt);
+    }
+
+    .hero-band {
+      padding: 46px 32px 44px;
+      text-align: center;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      border: 1.5px solid var(--sheet-border);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero-title-main {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.05rem, 6vw, 3.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 15ch;
+      margin: 0 auto 14px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-script-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.42rem, 3.6vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-subtitle {
+      max-width: 56ch;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      background-color: var(--card-bg);
+      color: var(--ink);
+      border: 2px solid var(--sheet-border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .btn-editorial:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-editorial.primary {
+      background-color: var(--band-butter);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-md);
+      background: linear-gradient(155deg, var(--band-sky), var(--band-pink-light) 55%, var(--band-butter));
+      border: 2px solid var(--sheet-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .portrait-frame:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--sheet-border);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--card-bg);
+      color: var(--ink);
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sheet-border);
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .section-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .about-text p + p {
+      margin-top: 10px;
+    }
+
+    .manifesto-box {
+      max-width: 62ch;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .manifesto-box .serif-quote {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+
+    .manifesto-box p {
+      font-size: 0.94rem;
+      opacity: 0.96;
+      margin-bottom: 10px;
+    }
+
+    .projects-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--sheet-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card.featured-wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--card-bg) 72%, var(--band-pink-light));
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--sheet-border);
+    }
+
+    .project-top-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--sheet-border);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .badge-sky { background-color: var(--band-sky); }
+    .badge-pink { background-color: var(--band-pink); }
+    .badge-lilac { background-color: var(--band-lilac); }
+    .badge-butter { background-color: var(--band-butter); }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .project-problem {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .project-problem strong {
+      color: var(--ink);
+    }
+
+    .project-highlights {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .variety-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .variety-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--band-cream);
+      color: var(--ink);
+      border: 1.5px solid var(--sheet-border);
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--sheet-border);
+    }
+
+    .tech-pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--band-cream-alt);
+      border: 1px solid var(--sheet-border);
+    }
+
+    .skills-banner-title {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .skill-panel {
+      border: 2px solid var(--sheet-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .skill-panel:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--sheet-border);
+    }
+
+    .skill-panel.sky { background-color: var(--band-sky); }
+    .skill-panel.lilac { background-color: var(--band-lilac); }
+    .skill-panel.butter { background-color: var(--band-butter); }
+    .skill-panel.pink-light { background-color: var(--band-pink-light); }
+
+    .skill-panel h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--sheet-border);
+    }
+
+    .skill-panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .skill-panel li::before {
+      content: "✦ ";
+      font-weight: 800;
+    }
+
+    .contact-card {
+      background-color: var(--card-bg);
+      color: var(--ink);
+      border: 2px solid var(--sheet-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .contact-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .contact-box {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--band-cream-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--sheet-border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .contact-box:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow);
+      background-color: var(--card-bg);
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    .contact-value {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      display: inline-block;
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .contact-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-link:hover {
+      transform: translateX(3px);
+      color: var(--band-pink-deep);
+    }
+
+    [data-theme="dark"] .contact-link:hover {
+      color: var(--band-pink);
+    }
+
+    .copy-btn {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background-color: var(--band-pink);
+      color: var(--ink);
+      border: 1.5px solid var(--sheet-border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .copy-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow);
+    }
+
+    .closing-banner {
+      text-align: center;
+      padding-top: 6px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .closing-banner .serif-closing {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      margin-bottom: 8px;
+    }
+
+    .closing-banner p {
+      font-size: 0.92rem;
+      opacity: 0.96;
+    }
+
+    .sheet-footer {
+      background-color: var(--band-pink);
+      color: var(--ink);
+      border-top: 2px solid var(--sheet-border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 3;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      display: inline-block;
+      transition: transform var(--transition), text-decoration-color var(--transition);
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--band-butter);
+      color: #1e191c;
+      border: 2px solid #1e191c;
+      box-shadow: 3px 3px 0px #1e191c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 10px 8px 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .burger-btn {
+        display: inline-flex;
+      }
+
+      .band, .hero-band {
+        padding: 28px 20px;
+      }
+
+      .starburst {
+        transform: scale(0.76);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .portrait-frame {
+        max-width: 210px;
+        margin: 0 auto;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured-wide {
+        grid-column: auto;
+      }
+
+      .hero-kicker-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="editorial-shell">
+    <header class="topbar">
+      <a href="#topo" class="topbar-brand">
+        <span>✦ LAURA BEATRIZ</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Competências</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Escuro</span>
+        </button>
+        <button id="burgerBtn" class="burger-btn" type="button" aria-label="Abrir menu de navegação" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Menu mobile">
+      <a href="#sobre" class="drawer-link">Sobre mim</a>
+      <a href="#projetos" class="drawer-link">Projetos</a>
+      <a href="#habilidades" class="drawer-link">Competências</a>
+      <a href="#contato" class="drawer-link">Contato</a>
+    </div>
+
+    <section id="topo" class="band band-pink hero-band">
+      <div class="starburst" style="width: 66px; height: 66px; top: 52px; left: 20px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#fffdf9" stroke="#1e191c" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 34px; height: 34px; top: 72px; right: 48px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#d8c7ff" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 56px; height: 56px; bottom: 22px; right: 24px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#ffe79e" stroke="#1e191c" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="hero-kicker-row mono">
+        <span>PORTFÓLIO PROFISSIONAL</span>
+        <span>TÉCNICO DE FARMÁCIA</span>
+      </div>
+
+      <h1 class="hero-title-main">LAURA BEATRIZ BORGES DOS SANTOS</h1>
+      <p class="hero-script-name">Técnico de Farmácia · Cosméticos, formulação e estética</p>
+
+      <p class="hero-subtitle">
+        Portfólio da área de Técnico de Farmácia reunindo variedade em cosméticos — do perfume ao sabonete —, o esfoliante natural Toque Felpudo e o projeto Beatyfarm Clean Skin.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#projetos" class="btn-editorial primary">Ver projetos &amp; criações</a>
+        <a href="#contato" class="btn-editorial">Entrar em contato</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="band band-cream">
+      <div class="starburst alt" style="width: 32px; height: 32px; top: 18px; right: 26px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#f4a4c6" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst" style="width: 28px; height: 28px; bottom: 18px; left: 26px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#b9dcff" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="about-grid">
+        <div class="portrait-frame">
+          <img
+            id="portraitImg"
+            src="./foto/Retrato%20Selfie%20Inclinado%20em%20Preto%20e%20Branco.png"
+            alt="Retrato em preto e branco de Laura Beatriz Borges dos Santos"
+            onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = './foto/retrato.png'; }"
+          />
+          <span class="portrait-badge">Técnico de Farmácia</span>
+        </div>
+
+        <div class="about-text">
+          <span class="section-eyebrow mono">01 · SOBRE MIM</span>
+          <h2 class="section-heading">Trajetória e foco profissional</h2>
+          <p>
+            Sou <strong>Laura Beatriz Borges dos Santos</strong>, profissional da área de <strong>Técnico de Farmácia</strong>, com foco em produtos cosméticos variados — indo do perfume ao sabonete — e na criação de projetos autorais na web.
+          </p>
+          <p>
+            Reúno atenção aos detalhes, cuidado sensorial e organização visual em iniciativas como o <strong>Toque Felpudo</strong> (esfoliante com princípios naturais) e o <strong>Beatyfarm Clean Skin</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sage" aria-label="Propósito profissional">
+      <div class="starburst" style="width: 48px; height: 48px; top: 18px; right: 24px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#f4a4c6" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 30px; height: 30px; bottom: 20px; left: 28px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#ffe79e" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="manifesto-box">
+        <p class="serif-quote">
+          “Quando ciência e sensorial caminham juntos, cuidar da pele vira uma escolha consciente — não uma corrida de tendências.”
+        </p>
+        <p>
+          Explore os projetos abaixo e fale comigo pelo LinkedIn, e-mail ou GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section id="projetos" class="band band-cream-alt">
+      <div class="starburst alt" style="width: 42px; height: 42px; top: 18px; right: 22px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#d8c7ff" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="projects-header">
+        <div>
+          <span class="section-eyebrow mono">02 · PROJETOS EM DESTAQUE</span>
+          <h2 class="section-heading" style="margin-bottom: 0;">Projetos &amp; criações</h2>
+        </div>
+        <span class="pill-tag mono">3 projetos</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card featured-wide">
+          <div>
+            <span class="project-top-badge badge-pink">Projeto 01 · Princípios Naturais</span>
+            <h3 class="project-title">Toque Felpudo — Esfoliante com Princípios Naturais</h3>
+            <p class="project-problem">
+              <strong>Foco do projeto:</strong> Esfoliante com princípios naturais (morango e hortelã) acompanhado de apresentação web interativa com carrossel, quiz e folheto.
+            </p>
+            <div class="variety-strip" aria-label="Destaques do Toque Felpudo">
+              <span class="variety-tag">Esfoliante natural</span>
+              <span class="variety-tag">Princípios naturais (morango &amp; hortelã)</span>
+              <span class="variety-tag">Carrossel, quiz &amp; folheto</span>
+            </div>
+          </div>
+          <ul class="tech-list" aria-label="Tecnologias do Toque Felpudo">
+            <li class="tech-pill">HTML5</li>
+            <li class="tech-pill">CSS3</li>
+            <li class="tech-pill">JavaScript</li>
+            <li class="tech-pill">Princípios Naturais</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-top-badge badge-sky">Projeto 02 · Cosméticos</span>
+            <h3 class="project-title">Variedade em Cosméticos — Do Perfume ao Sabonete</h3>
+            <p class="project-problem">
+              <strong>Foco do projeto:</strong> Criação e organização de diferentes categorias de cosméticos — do perfume ao sabonete e esfoliante — com cuidado sensorial e técnico.
+            </p>
+            <div class="variety-strip" aria-label="Linha de cosméticos">
+              <span class="variety-tag">Perfume</span>
+              <span class="variety-tag">Sabonete</span>
+              <span class="variety-tag">Esfoliante</span>
+              <span class="variety-tag">Formulações cosméticas</span>
+            </div>
+          </div>
+          <ul class="tech-list" aria-label="Área do projeto de cosméticos">
+            <li class="tech-pill">Técnico de Farmácia</li>
+            <li class="tech-pill">Cosmetologia</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-top-badge badge-lilac">Projeto 03 · Projeto Novo</span>
+            <h3 class="project-title">Beatyfarm Clean Skin</h3>
+            <p class="project-problem">
+              <strong>Foco do projeto:</strong> Caderno web interativo com diagnóstico de pele em 7 etapas e atalhos rápidos, rotina copiável, folhetos de ativos com abas, compatibilidade e régua de pH.
+            </p>
+            <ul class="project-highlights">
+              <li>Folhetos: Ceramidas + Pantenol + Ácido Hialurônico, Niacinamida 5% + Zinco PCA e Ácido Mandélico / PHA</li>
+              <li>Bancada com seletor de ativos, régua de pH (3,0 a 8,0) e alternância de paleta</li>
+            </ul>
+          </div>
+          <ul class="tech-list" aria-label="Tecnologias do Beatyfarm Clean Skin">
+            <li class="tech-pill">HTML5</li>
+            <li class="tech-pill">CSS3</li>
+            <li class="tech-pill">JavaScript</li>
+            <li class="tech-pill">localStorage</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades" class="band band-cream">
+      <div class="starburst" style="width: 34px; height: 34px; top: 20px; left: 24px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#ffe79e" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 30px; height: 30px; bottom: 18px; right: 24px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#f4a4c6" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="skills-banner-title">
+        <span class="section-eyebrow mono">03 · COMPETÊNCIAS</span>
+        <h2 class="section-heading" style="margin-bottom: 0;">O que eu coloco em prática</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-panel sky">
+          <h3>Cosméticos &amp; Farmácia</h3>
+          <ul>
+            <li>Explorar variedade do perfume ao sabonete com olhar de Técnico de Farmácia</li>
+            <li>Trabalhar princípios naturais e texturas sensoriais como no esfoliante</li>
+            <li>Manter atenção a pH, veículos e cuidados no uso diário</li>
+          </ul>
+        </div>
+
+        <div class="skill-panel butter">
+          <h3>Criação &amp; Front-end</h3>
+          <ul>
+            <li>Construir páginas em HTML5, CSS3 e JavaScript com layout responsivo</li>
+            <li>Criar interações como quizzes, abas, régua de pH e tema claro/escuro</li>
+            <li>Unir estética editorial e clareza visual em cada tela</li>
+          </ul>
+        </div>
+
+        <div class="skill-panel lilac">
+          <h3>Projetos &amp; Narrativa</h3>
+          <ul>
+            <li>Desenvolver o Toque Felpudo com identidade própria e foco natural</li>
+            <li>Estruturar o Beatyfarm Clean Skin de forma educativa e acessível</li>
+            <li>Organizar ideias brutas em entregas coesas e fáceis de ler</li>
+          </ul>
+        </div>
+
+        <div class="skill-panel pink-light">
+          <h3>Conexão &amp; Portfólio</h3>
+          <ul>
+            <li>Apresentar trajetória e projetos pelo LinkedIn profissional</li>
+            <li>Versionar e compartilhar códigos e estudos no GitHub</li>
+            <li>Comunicar com clareza e abertura por e-mail</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="band band-sage">
+      <div class="starburst" style="width: 48px; height: 48px; top: 14px; right: 20px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#ffe79e" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 34px; height: 34px; top: 18px; left: 20px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#f4a4c6" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst alt" style="width: 44px; height: 44px; bottom: 22px; left: 26px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L58 38 L92 26 L66 50 L92 74 L58 62 L50 96 L42 62 L8 74 L34 50 L8 26 L42 38 Z" fill="#b9dcff" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <div class="starburst" style="width: 30px; height: 30px; bottom: 26px; right: 32px;" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 6 L61 39 L94 50 L61 61 L50 94 L39 61 L6 50 L39 39 Z" fill="#d8c7ff" stroke="#1e191c" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <div class="contact-card">
+        <span class="section-eyebrow mono">04 · CONTATO</span>
+        <h2 class="section-heading" style="margin-bottom: 6px;">Como entrar em contato</h2>
+        <p style="font-size: 0.92rem; color: var(--ink-soft);">
+          Fale comigo pelo LinkedIn, e-mail ou acompanhe meus repositórios no GitHub.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-box">
+            <span class="contact-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/laurabeatriz-farmacia"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-value contact-link"
+            >
+              https://www.linkedin.com/in/laurabeatriz-farmacia
+            </a>
+          </div>
+
+          <div class="contact-box">
+            <span class="contact-label">E-mail</span>
+            <a id="emailLink" href="mailto:laurabeatriz271206@gmail.com" class="contact-value contact-link">
+              laurabeatriz271206@gmail.com
+            </a>
+            <button id="copyEmailBtn" type="button" class="copy-btn">Copiar e-mail</button>
+          </div>
+
+          <div class="contact-box">
+            <span class="contact-label">GitHub</span>
+            <a
+              href="https://github.com/laurabeatriz271206-source"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-value contact-link"
+            >
+              https://github.com/laurabeatriz271206-source
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-banner">
+        <p class="serif-closing">Obrigada pela visita.</p>
+        <p>Laura Beatriz Borges dos Santos — Técnico de Farmácia.</p>
+      </div>
+    </section>
+
+    <footer class="sheet-footer">
+      <span>© <span id="year"></span> Laura Beatriz Borges dos Santos</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/laurabeatriz-farmacia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:laurabeatriz271206@gmail.com">E-mail</a>
+        <a href="https://github.com/laurabeatriz271206-source" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initTheme() {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const savedTheme = localStorage.getItem('portfolio_theme');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('portfolio_theme', theme);
+        if (theme === 'dark') {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Claro';
+        } else {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Escuro';
+        }
+      }
+
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme('light');
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    })();
+
+    (function initMobileMenu() {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      drawerLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    (function initContactActions() {
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      const yearEl = document.getElementById('year');
+      const email = 'laurabeatriz271206@gmail.com';
+
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          showToast('E-mail copiado para a área de transferência!');
+        } catch {
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('E-mail copiado para a área de transferência!');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
